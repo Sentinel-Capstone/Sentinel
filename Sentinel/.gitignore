@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sentinel data (never commit)
+*.db
+*.sqlite
+*.sqlite3
+*.pcap
+*.pcapng
+.env
+
+# Keys and secrets
+id_ed25519*
+*.pem
+*.key

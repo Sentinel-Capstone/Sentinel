@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ShieldAlert,
   Settings,
@@ -17,13 +17,7 @@ import {
   BookOpen,
   ListChecks,
 } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -62,7 +56,6 @@ interface ALERT_SCHEMA {
   mitreTactic: string;
   remediationSteps: string[];
 }
-
 
 interface TelemetryBucket {
   window: string;
@@ -106,37 +99,61 @@ const MITRE_ENTERPRISE_MATRIX: MitreTacticInfo[] = [
     id: "TA0043",
     name: "Reconnaissance",
     description: "Gathering information to plan future operations.",
-    keyTechniques: ["T1595 Active Scanning", "T1592 Gather Victim Host Info", "T1589 Gather Victim Identity Info"],
+    keyTechniques: [
+      "T1595 Active Scanning",
+      "T1592 Gather Victim Host Info",
+      "T1589 Gather Victim Identity Info",
+    ],
   },
   {
     id: "TA0042",
     name: "Resource Development",
     description: "Establishing resources to support operations.",
-    keyTechniques: ["T1583 Acquire Infrastructure", "T1587 Develop Capabilities", "T1588 Obtain Capabilities"],
+    keyTechniques: [
+      "T1583 Acquire Infrastructure",
+      "T1587 Develop Capabilities",
+      "T1588 Obtain Capabilities",
+    ],
   },
   {
     id: "TA0001",
     name: "Initial Access",
     description: "Trying to get into your network.",
-    keyTechniques: ["T1190 Exploit Public-Facing App", "T1133 External Remote Services", "T1078 Valid Accounts"],
+    keyTechniques: [
+      "T1190 Exploit Public-Facing App",
+      "T1133 External Remote Services",
+      "T1078 Valid Accounts",
+    ],
   },
   {
     id: "TA0002",
     name: "Execution",
     description: "Trying to run malicious code.",
-    keyTechniques: ["T1059 Command & Scripting Interpreter", "T1053 Scheduled Task/Job", "T1204 User Execution"],
+    keyTechniques: [
+      "T1059 Command & Scripting Interpreter",
+      "T1053 Scheduled Task/Job",
+      "T1204 User Execution",
+    ],
   },
   {
     id: "TA0003",
     name: "Persistence",
     description: "Trying to maintain their foothold.",
-    keyTechniques: ["T1098 Account Manipulation", "T1136 Create Account", "T1543 Create/Modify System Process"],
+    keyTechniques: [
+      "T1098 Account Manipulation",
+      "T1136 Create Account",
+      "T1543 Create/Modify System Process",
+    ],
   },
   {
     id: "TA0004",
     name: "Privilege Escalation",
     description: "Trying to gain higher-level permissions.",
-    keyTechniques: ["T1548 Abuse Elevation Control", "T1068 Exploitation for Priv Esc", "T1078 Valid Accounts"],
+    keyTechniques: [
+      "T1548 Abuse Elevation Control",
+      "T1068 Exploitation for Priv Esc",
+      "T1078 Valid Accounts",
+    ],
   },
   {
     id: "TA0005",
@@ -148,43 +165,71 @@ const MITRE_ENTERPRISE_MATRIX: MitreTacticInfo[] = [
     id: "TA0006",
     name: "Credential Access",
     description: "Stealing account names and passwords.",
-    keyTechniques: ["T1110 Brute Force", "T1003 OS Credential Dumping", "T1552 Unsecured Credentials"],
+    keyTechniques: [
+      "T1110 Brute Force",
+      "T1003 OS Credential Dumping",
+      "T1552 Unsecured Credentials",
+    ],
   },
   {
     id: "TA0007",
     name: "Discovery",
     description: "Trying to figure out your environment.",
-    keyTechniques: ["T1046 Network Service Discovery", "T1087 Account Discovery", "T1018 Remote System Discovery"],
+    keyTechniques: [
+      "T1046 Network Service Discovery",
+      "T1087 Account Discovery",
+      "T1018 Remote System Discovery",
+    ],
   },
   {
     id: "TA0008",
     name: "Lateral Movement",
     description: "Moving through your environment.",
-    keyTechniques: ["T1021 Remote Services (SSH/RDP/SMB)", "T1570 Lateral Tool Transfer", "T1210 Exploitation of Remote Services"],
+    keyTechniques: [
+      "T1021 Remote Services (SSH/RDP/SMB)",
+      "T1570 Lateral Tool Transfer",
+      "T1210 Exploitation of Remote Services",
+    ],
   },
   {
     id: "TA0009",
     name: "Collection",
     description: "Gathering data of interest to their goal.",
-    keyTechniques: ["T1560 Archive Collected Data", "T1005 Data from Local System", "T1074 Data Staged"],
+    keyTechniques: [
+      "T1560 Archive Collected Data",
+      "T1005 Data from Local System",
+      "T1074 Data Staged",
+    ],
   },
   {
     id: "TA0011",
     name: "Command and Control",
     description: "Communicating with compromised systems to control them.",
-    keyTechniques: ["T1071 Application Layer Protocol", "T1573 Encrypted Channel", "T1095 Non-Application Layer Protocol"],
+    keyTechniques: [
+      "T1071 Application Layer Protocol",
+      "T1573 Encrypted Channel",
+      "T1095 Non-Application Layer Protocol",
+    ],
   },
   {
     id: "TA0010",
     name: "Exfiltration",
     description: "Stealing data out of your network.",
-    keyTechniques: ["T1048 Exfiltration Over Alternative Protocol", "T1041 Exfiltration Over C2 Channel", "T1567 Exfiltration Over Web Service"],
+    keyTechniques: [
+      "T1048 Exfiltration Over Alternative Protocol",
+      "T1041 Exfiltration Over C2 Channel",
+      "T1567 Exfiltration Over Web Service",
+    ],
   },
   {
     id: "TA0040",
     name: "Impact",
     description: "Manipulating, interrupting, or destroying systems and data.",
-    keyTechniques: ["T1486 Data Encrypted for Impact", "T1498 Network Denial of Service", "T1489 Service Stop"],
+    keyTechniques: [
+      "T1486 Data Encrypted for Impact",
+      "T1498 Network Denial of Service",
+      "T1489 Service Stop",
+    ],
   },
 ];
 
@@ -275,9 +320,21 @@ const TELEMETRY_WINDOWS: TelemetryBucket[] = [
   { window: "17:25", packetsPerSec: 520, topProtocol: "TCP / HTTPS (68%)", anomalyPeak: 35 },
   { window: "17:35", packetsPerSec: 480, topProtocol: "DNS (54%)", anomalyPeak: 28 },
   { window: "17:45", packetsPerSec: 610, topProtocol: "TCP / HTTPS (66%)", anomalyPeak: 42 },
-  { window: "17:55", packetsPerSec: 1290, topProtocol: "DNS TXT (62%)", anomalyPeak: 82, isSpike: true },
+  {
+    window: "17:55",
+    packetsPerSec: 1290,
+    topProtocol: "DNS TXT (62%)",
+    anomalyPeak: 82,
+    isSpike: true,
+  },
   { window: "18:05", packetsPerSec: 590, topProtocol: "TCP / HTTPS (72%)", anomalyPeak: 31 },
-  { window: "18:15", packetsPerSec: 1540, topProtocol: "SSH (58%)", anomalyPeak: 94, isSpike: true },
+  {
+    window: "18:15",
+    packetsPerSec: 1540,
+    topProtocol: "SSH (58%)",
+    anomalyPeak: 94,
+    isSpike: true,
+  },
   { window: "18:25", packetsPerSec: 640, topProtocol: "TCP / HTTPS (70%)", anomalyPeak: 38 },
 ];
 
@@ -358,44 +415,47 @@ export default function SentinelDashboard() {
   useEffect(() => {
     if (!streamLive) return;
 
-    const interval = setInterval(() => {
-      // Ready to wire to FastAPI: fetch("/api/logs/recent")
-      const now = new Date().toTimeString().slice(0, 8);
-      const samples: Omit<LiveLogEntry, "id" | "timestamp">[] = [
-        {
-          source: "SPAN (eth0)",
-          srcIp: "192.168.10.31",
-          dstIp: "192.168.10.1",
-          protocol: "DNS",
-          summary: "A query -> internal-ntp.corp.local (64B)",
-        },
-        {
-          source: "SSH Auth",
-          srcIp: "192.168.10.47",
-          dstIp: "192.168.10.5",
-          protocol: "SSH",
-          summary: "Connection closed by authenticating user root [preauth]",
-          flagged: true,
-        },
-        {
-          source: "SPAN (eth0)",
-          srcIp: "192.168.10.15",
-          dstIp: "52.96.165.130",
-          protocol: "TLSv1.3",
-          summary: "ClientHello SNI outlook.office365.com (512B)",
-        },
-      ];
-      const pick = samples[Math.floor(Math.random() * samples.length)];
+    const interval = setInterval(
+      () => {
+        // Ready to wire to FastAPI: fetch("/api/logs/recent")
+        const now = new Date().toTimeString().slice(0, 8);
+        const samples: Omit<LiveLogEntry, "id" | "timestamp">[] = [
+          {
+            source: "SPAN (eth0)",
+            srcIp: "192.168.10.31",
+            dstIp: "192.168.10.1",
+            protocol: "DNS",
+            summary: "A query -> internal-ntp.corp.local (64B)",
+          },
+          {
+            source: "SSH Auth",
+            srcIp: "192.168.10.47",
+            dstIp: "192.168.10.5",
+            protocol: "SSH",
+            summary: "Connection closed by authenticating user root [preauth]",
+            flagged: true,
+          },
+          {
+            source: "SPAN (eth0)",
+            srcIp: "192.168.10.15",
+            dstIp: "52.96.165.130",
+            protocol: "TLSv1.3",
+            summary: "ClientHello SNI outlook.office365.com (512B)",
+          },
+        ];
+        const pick = samples[Math.floor(Math.random() * samples.length)];
 
-      setLiveLogs((prev) => [
-        {
-          id: `LOG-${Date.now().toString().slice(-4)}`,
-          timestamp: now,
-          ...pick,
-        },
-        ...prev.slice(0, 24),
-      ]);
-    }, Math.max(1, config.pollingSeconds) * 1000);
+        setLiveLogs((prev) => [
+          {
+            id: `LOG-${Date.now().toString().slice(-4)}`,
+            timestamp: now,
+            ...pick,
+          },
+          ...prev.slice(0, 24),
+        ]);
+      },
+      Math.max(1, config.pollingSeconds) * 1000
+    );
 
     return () => clearInterval(interval);
   }, [streamLive, config.pollingSeconds]);
@@ -420,9 +480,7 @@ export default function SentinelDashboard() {
 
   const acknowledgeAlert = (pk: string) => {
     // Wire to FastAPI: fetch(`/api/alerts/${pk}/ack`, { method: "POST" })
-    setAlerts((prev) =>
-      prev.map((a) => (a.primary_key === pk ? { ...a, acknowledged: true } : a))
-    );
+    setAlerts((prev) => prev.map((a) => (a.primary_key === pk ? { ...a, acknowledged: true } : a)));
     if (selectedAlert?.primary_key === pk) {
       setSelectedAlert({ ...selectedAlert, acknowledged: true });
     }
@@ -510,12 +568,12 @@ export default function SentinelDashboard() {
   const activeTactics = new Set(alerts.map((a) => a.mitreTactic));
 
   return (
-    <div className="min-h-screen bg-sky-50 text-slate-900 p-6 space-y-6">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen space-y-6 bg-sky-50 p-6 text-slate-900">
+      <div className="mx-auto max-w-7xl space-y-6">
         {/* ================= OVERVIEW DASHBOARD HEADER ================= */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-sky-200 pb-4">
+        <div className="flex flex-col gap-4 border-b border-sky-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 text-slate-900">
+            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900">
               <ShieldAlert className="h-6 w-6 text-sky-600" />
               Sentinel Overview Dashboard
             </h1>
@@ -530,15 +588,15 @@ export default function SentinelDashboard() {
               onClick={() => setShowMitreMatrix((prev) => !prev)}
               className="border-sky-300 bg-white text-sky-700 hover:bg-sky-100"
             >
-              <BookOpen className="h-4 w-4 mr-2" />
+              <BookOpen className="mr-2 h-4 w-4" />
               {showMitreMatrix ? "Hide MITRE ATT&CK Matrix" : "MITRE ATT&CK Framework"}
             </Button>
 
             <Button
               onClick={() => setShowSettings((prev) => !prev)}
-              className="bg-sky-600 hover:bg-sky-700 text-white"
+              className="bg-sky-600 text-white hover:bg-sky-700"
             >
-              <Settings className="h-4 w-4 mr-2" />
+              <Settings className="mr-2 h-4 w-4" />
               {showSettings ? "Close Settings" : "Open Settings"}
             </Button>
           </div>
@@ -546,13 +604,14 @@ export default function SentinelDashboard() {
 
         {/* ================= COLLAPSIBLE SETTINGS SECTION ================= */}
         {showSettings && (
-          <Card className="bg-white border-sky-200 shadow-sm">
+          <Card className="border-sky-200 bg-white shadow-sm">
             <CardHeader className="border-b border-sky-100 pb-4">
               <CardTitle className="text-lg text-slate-900">
                 Sentinel System Configuration
               </CardTitle>
               <CardDescription className="text-slate-500">
-                Adjust Isolation Forest sensitivity, MITRE ATT&amp;CK enrichment, and SQLite retention.
+                Adjust Isolation Forest sensitivity, MITRE ATT&amp;CK enrichment, and SQLite
+                retention.
               </CardDescription>
             </CardHeader>
 
@@ -563,27 +622,27 @@ export default function SentinelDashboard() {
                     value="model"
                     className="data-[state=active]:bg-white data-[state=active]:text-sky-700"
                   >
-                    <Sliders className="h-4 w-4 mr-2" />
+                    <Sliders className="mr-2 h-4 w-4" />
                     Model Config
                   </TabsTrigger>
                   <TabsTrigger
                     value="mitre"
                     className="data-[state=active]:bg-white data-[state=active]:text-sky-700"
                   >
-                    <Shield className="h-4 w-4 mr-2" />
+                    <Shield className="mr-2 h-4 w-4" />
                     MITRE ATT&amp;CK Context
                   </TabsTrigger>
                   <TabsTrigger
                     value="storage"
                     className="data-[state=active]:bg-white data-[state=active]:text-sky-700"
                   >
-                    <Database className="h-4 w-4 mr-2" />
+                    <Database className="mr-2 h-4 w-4" />
                     SQLite &amp; Retention
                   </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="model" className="space-y-4 pt-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="threshold">Isolation Forest Threshold (-1.0 to 0.0)</Label>
                       <Input
@@ -621,11 +680,12 @@ export default function SentinelDashboard() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-sky-100 bg-sky-50/50 p-3">
+                  <div className="flex flex-col justify-between gap-3 rounded-lg border border-sky-100 bg-sky-50/50 p-3 sm:flex-row sm:items-center">
                     <div>
                       <Label className="text-sm font-medium">Manual Baseline Retraining</Label>
                       <p className="text-xs text-slate-500">
-                        Immediately re-fit the Isolation Forest model on recent clean telemetry in SQLite.
+                        Immediately re-fit the Isolation Forest model on recent clean telemetry in
+                        SQLite.
                       </p>
                     </div>
                     <Button
@@ -633,16 +693,14 @@ export default function SentinelDashboard() {
                       variant="outline"
                       disabled={retraining}
                       onClick={handleManualRetrain}
-                      className="border-sky-300 bg-white text-sky-700 hover:bg-sky-100 shrink-0"
+                      className="shrink-0 border-sky-300 bg-white text-sky-700 hover:bg-sky-100"
                     >
-                      <RefreshCw
-                        className={`h-4 w-4 mr-2 ${retraining ? "animate-spin" : ""}`}
-                      />
+                      <RefreshCw className={`mr-2 h-4 w-4 ${retraining ? "animate-spin" : ""}`} />
                       {retraining
                         ? "Retraining..."
                         : retrainSuccess
-                        ? "Model Updated"
-                        : "Retrain Now"}
+                          ? "Model Updated"
+                          : "Retrain Now"}
                     </Button>
                   </div>
 
@@ -690,7 +748,9 @@ export default function SentinelDashboard() {
 
                   <div className="flex items-center justify-between rounded-lg border border-sky-100 bg-sky-50/50 p-3">
                     <div>
-                      <Label className="text-sm font-medium">SSH Authentication Log Monitoring</Label>
+                      <Label className="text-sm font-medium">
+                        SSH Authentication Log Monitoring
+                      </Label>
                       <p className="text-xs text-slate-500">
                         Flag brute-force attempts and off-hours SSH logins (T1110).
                       </p>
@@ -705,7 +765,7 @@ export default function SentinelDashboard() {
                 </TabsContent>
 
                 <TabsContent value="storage" className="space-y-4 pt-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="retention">Log Retention Window (Days)</Label>
                       <Input
@@ -746,15 +806,15 @@ export default function SentinelDashboard() {
               <div className="mt-6 flex justify-end border-t border-sky-100 pt-4">
                 <Button
                   onClick={handleSaveSettings}
-                  className="bg-sky-600 hover:bg-sky-700 text-white"
+                  className="bg-sky-600 text-white hover:bg-sky-700"
                 >
                   {saved ? (
                     <>
-                      <Check className="h-4 w-4 mr-2" /> Saved
+                      <Check className="mr-2 h-4 w-4" /> Saved
                     </>
                   ) : (
                     <>
-                      <Save className="h-4 w-4 mr-2" /> Save Configuration
+                      <Save className="mr-2 h-4 w-4" /> Save Configuration
                     </>
                   )}
                 </Button>
@@ -765,35 +825,37 @@ export default function SentinelDashboard() {
 
         {/* ================= ENTIRE MITRE ATT&CK ENTERPRISE FRAMEWORK ================= */}
         {showMitreMatrix && (
-          <Card className="bg-white border-sky-200 shadow-sm">
+          <Card className="border-sky-200 bg-white shadow-sm">
             <CardHeader className="border-b border-sky-100 pb-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <div>
-                  <CardTitle className="text-lg flex items-center gap-2 text-slate-900">
+                  <CardTitle className="flex items-center gap-2 text-lg text-slate-900">
                     <Shield className="h-5 w-5 text-sky-600" />
                     MITRE ATT&amp;CK Enterprise Framework (All 14 Tactics)
                   </CardTitle>
                   <CardDescription className="text-slate-500">
-                    Full kill-chain reference matrix — tactics currently triggered by Sentinel detections are highlighted.
+                    Full kill-chain reference matrix — tactics currently triggered by Sentinel
+                    detections are highlighted.
                   </CardDescription>
                 </div>
-                <Badge variant="outline" className="border-sky-300 bg-sky-50 text-sky-700 self-start sm:self-auto">
+                <Badge
+                  variant="outline"
+                  className="self-start border-sky-300 bg-sky-50 text-sky-700 sm:self-auto"
+                >
                   {activeTactics.size} / 14 Tactics Observed
                 </Badge>
               </div>
             </CardHeader>
 
             <CardContent className="pt-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
                 {MITRE_ENTERPRISE_MATRIX.map((tactic) => {
                   const isTriggered = activeTactics.has(tactic.name);
                   return (
                     <div
                       key={tactic.id}
-                      className={`rounded-lg border p-3 flex flex-col justify-between space-y-2.5 ${
-                        isTriggered
-                          ? "border-red-300 bg-red-50/40"
-                          : "border-sky-100 bg-sky-50/40"
+                      className={`flex flex-col justify-between space-y-2.5 rounded-lg border p-3 ${
+                        isTriggered ? "border-red-300 bg-red-50/40" : "border-sky-100 bg-sky-50/40"
                       }`}
                     >
                       <div className="space-y-1">
@@ -802,24 +864,24 @@ export default function SentinelDashboard() {
                             {tactic.id}
                           </span>
                           {isTriggered && (
-                            <Badge className="bg-red-100 text-red-700 border-red-200 text-[10px] px-1.5 py-0 hover:bg-red-100">
+                            <Badge className="border-red-200 bg-red-100 px-1.5 py-0 text-[10px] text-red-700 hover:bg-red-100">
                               Detected
                             </Badge>
                           )}
                         </div>
-                        <h3 className="text-xs font-bold text-slate-900 leading-snug">
+                        <h3 className="text-xs leading-snug font-bold text-slate-900">
                           {tactic.name}
                         </h3>
-                        <p className="text-[11px] text-slate-500 leading-tight">
+                        <p className="text-[11px] leading-tight text-slate-500">
                           {tactic.description}
                         </p>
                       </div>
 
-                      <div className="space-y-1 pt-2 border-t border-sky-200/60">
+                      <div className="space-y-1 border-t border-sky-200/60 pt-2">
                         {tactic.keyTechniques.map((tech) => (
                           <div
                             key={tech}
-                            className="rounded bg-white border border-sky-100 px-2 py-1 font-mono text-[10px] text-slate-700 leading-tight"
+                            className="rounded border border-sky-100 bg-white px-2 py-1 font-mono text-[10px] leading-tight text-slate-700"
                           >
                             {tech}
                           </div>
@@ -834,13 +896,13 @@ export default function SentinelDashboard() {
         )}
 
         {/* ================= TOP ROW: ALERT FEED WINDOW & TELEMETRY VISUALIZATION ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Node: Alert Feed Window */}
-          <Card className="bg-white border-sky-200 shadow-sm flex flex-col">
+          <Card className="flex flex-col border-sky-200 bg-white shadow-sm">
             <CardHeader className="border-b border-sky-100 pb-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-lg flex items-center gap-2 text-slate-900">
+                  <CardTitle className="flex items-center gap-2 text-lg text-slate-900">
                     <ShieldAlert className="h-5 w-5 text-red-600" />
                     Alert Feed Window
                   </CardTitle>
@@ -848,7 +910,7 @@ export default function SentinelDashboard() {
               </div>
             </CardHeader>
 
-            <CardContent className="pt-4 space-y-3 flex-1">
+            <CardContent className="flex-1 space-y-3 pt-4">
               {unacknowledgedAlerts.length === 0 ? (
                 <div className="rounded-lg border border-sky-100 bg-sky-50/50 p-6 text-center text-sm text-slate-500">
                   All active alerts have been acknowledged.
@@ -858,20 +920,20 @@ export default function SentinelDashboard() {
                   <div
                     key={alert.primary_key}
                     onClick={() => setSelectedAlert(alert)}
-                    className="rounded-lg border border-sky-100 bg-sky-50/40 hover:bg-sky-100/60 transition-colors p-3.5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="flex cursor-pointer flex-col justify-between gap-3 rounded-lg border border-sky-100 bg-sky-50/40 p-3.5 transition-colors hover:bg-sky-100/60 sm:flex-row sm:items-center"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge className={priorityBadgeClass(alert.priority)}>
                           {alert.priority}
                         </Badge>
-                        <span className="font-semibold text-sm text-slate-900">
+                        <span className="text-sm font-semibold text-slate-900">
                           {alert.eventType}
                         </span>
                         {config.enableMitreEnrichment && (
                           <Badge
                             variant="outline"
-                            className="border-sky-300 bg-white text-sky-700 font-mono text-xs"
+                            className="border-sky-300 bg-white font-mono text-xs text-sky-700"
                           >
                             {alert.mitreId}
                           </Badge>
@@ -885,7 +947,7 @@ export default function SentinelDashboard() {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex shrink-0 items-center gap-2">
                       <Button
                         size="sm"
                         variant="outline"
@@ -895,7 +957,7 @@ export default function SentinelDashboard() {
                         }}
                         className="border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100"
                       >
-                        <ListChecks className="h-3.5 w-3.5 mr-1.5" />
+                        <ListChecks className="mr-1.5 h-3.5 w-3.5" />
                         Instructions
                       </Button>
 
@@ -918,12 +980,12 @@ export default function SentinelDashboard() {
           </Card>
 
           {/* Node: Telemetry / Log Visualization (Tabbed: Live Log Stream vs. Throughput Windows) */}
-          <Card className="bg-white border-sky-200 shadow-sm flex flex-col">
-            <Tabs defaultValue="live" className="flex flex-col flex-1">
-              <CardHeader className="border-b border-sky-100 pb-3 space-y-3">
+          <Card className="flex flex-col border-sky-200 bg-white shadow-sm">
+            <Tabs defaultValue="live" className="flex flex-1 flex-col">
+              <CardHeader className="space-y-3 border-b border-sky-100 pb-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <CardTitle className="text-lg flex items-center gap-2 text-slate-900">
+                    <CardTitle className="flex items-center gap-2 text-lg text-slate-900">
                       <Activity className="h-5 w-5 text-sky-600" />
                       Telemetry / Log Visualization
                     </CardTitle>
@@ -933,23 +995,23 @@ export default function SentinelDashboard() {
                   </div>
                   <Badge
                     variant="outline"
-                    className="border-sky-300 bg-sky-50 text-sky-700 shrink-0"
+                    className="shrink-0 border-sky-300 bg-sky-50 text-sky-700"
                   >
                     1.4s Avg Latency
                   </Badge>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <TabsList className="bg-sky-100/80 text-slate-700 h-8">
+                  <TabsList className="h-8 bg-sky-100/80 text-slate-700">
                     <TabsTrigger
                       value="live"
-                      className="text-xs px-3 data-[state=active]:bg-white data-[state=active]:text-sky-700"
+                      className="px-3 text-xs data-[state=active]:bg-white data-[state=active]:text-sky-700"
                     >
                       Live Log Stream
                     </TabsTrigger>
                     <TabsTrigger
                       value="windows"
-                      className="text-xs px-3 data-[state=active]:bg-white data-[state=active]:text-sky-700"
+                      className="px-3 text-xs data-[state=active]:bg-white data-[state=active]:text-sky-700"
                     >
                       Throughput Windows
                     </TabsTrigger>
@@ -960,11 +1022,11 @@ export default function SentinelDashboard() {
                     size="sm"
                     variant="outline"
                     onClick={() => setStreamLive((prev) => !prev)}
-                    className="h-8 px-2.5 text-xs border-sky-200 bg-white text-slate-700 hover:bg-sky-50"
+                    className="h-8 border-sky-200 bg-white px-2.5 text-xs text-slate-700 hover:bg-sky-50"
                   >
                     <span
-                      className={`h-2 w-2 rounded-full mr-2 ${
-                        streamLive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                      className={`mr-2 h-2 w-2 rounded-full ${
+                        streamLive ? "animate-pulse bg-emerald-500" : "bg-slate-400"
                       }`}
                     />
                     {streamLive ? `Streaming (${config.pollingSeconds}s)` : "Paused"}
@@ -974,7 +1036,7 @@ export default function SentinelDashboard() {
 
               {/* Tab 1: Incoming Live Logs */}
               <TabsContent value="live" className="m-0 flex-1">
-                <CardContent className="pt-2 max-h-80 overflow-y-auto">
+                <CardContent className="max-h-80 overflow-y-auto pt-2">
                   <Table>
                     <TableHeader>
                       <TableRow className="border-sky-100 hover:bg-transparent">
@@ -995,18 +1057,18 @@ export default function SentinelDashboard() {
                               : "border-sky-100 hover:bg-sky-50/80"
                           }
                         >
-                          <TableCell className="font-mono text-xs text-slate-600 whitespace-nowrap">
+                          <TableCell className="font-mono text-xs whitespace-nowrap text-slate-600">
                             {log.timestamp}
                           </TableCell>
                           <TableCell className="whitespace-nowrap">
                             <Badge
                               variant="outline"
-                              className="border-sky-200 bg-sky-50 text-sky-700 font-mono text-[11px]"
+                              className="border-sky-200 bg-sky-50 font-mono text-[11px] text-sky-700"
                             >
                               {log.source}
                             </Badge>
                           </TableCell>
-                          <TableCell className="font-mono text-xs text-slate-800 whitespace-nowrap">
+                          <TableCell className="font-mono text-xs whitespace-nowrap text-slate-800">
                             {log.srcIp} &rarr; {log.dstIp}
                           </TableCell>
                           <TableCell className="font-mono text-xs font-semibold text-slate-700">
@@ -1059,7 +1121,7 @@ export default function SentinelDashboard() {
                           </TableCell>
                           <TableCell className="text-right">
                             {bucket.isSpike ? (
-                              <Badge className="bg-red-100 text-red-700 border-red-200 hover:bg-red-100">
+                              <Badge className="border-red-200 bg-red-100 text-red-700 hover:bg-red-100">
                                 Spike
                               </Badge>
                             ) : (
@@ -1082,16 +1144,17 @@ export default function SentinelDashboard() {
         </div>
 
         {/* ================= BOTTOM ROW: SQLITE VISUALIZATION + FILTERING + EXPORT ================= */}
-        <Card className="bg-white border-sky-200 shadow-sm">
+        <Card className="border-sky-200 bg-white shadow-sm">
           <CardHeader className="border-b border-sky-100 pb-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div>
-                <CardTitle className="text-lg flex items-center gap-2 text-slate-900">
+                <CardTitle className="flex items-center gap-2 text-lg text-slate-900">
                   <Database className="h-5 w-5 text-sky-600" />
                   SQLite Telemetry &amp; Alert Visualization
                 </CardTitle>
                 <CardDescription className="text-slate-500">
-                  Query normalized SQLite records (Timestamp, IPs, Event Type, Score), filter results, and export.
+                  Query normalized SQLite records (Timestamp, IPs, Event Type, Score), filter
+                  results, and export.
                 </CardDescription>
               </div>
 
@@ -1103,7 +1166,7 @@ export default function SentinelDashboard() {
                   onClick={() => exportRecords("json")}
                   className="border-sky-300 bg-white text-sky-700 hover:bg-sky-50"
                 >
-                  <Download className="h-4 w-4 mr-1.5" />
+                  <Download className="mr-1.5 h-4 w-4" />
                   Export JSON
                 </Button>
                 <Button
@@ -1112,26 +1175,26 @@ export default function SentinelDashboard() {
                   onClick={() => exportRecords("csv")}
                   className="border-sky-300 bg-white text-sky-700 hover:bg-sky-50"
                 >
-                  <Download className="h-4 w-4 mr-1.5" />
+                  <Download className="mr-1.5 h-4 w-4" />
                   Export CSV
                 </Button>
               </div>
             </div>
 
             {/* Node: Filtering Capabilities */}
-            <div className="mt-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 rounded-lg border border-sky-100 bg-sky-50/60 p-3">
-              <div className="relative flex-1 max-w-md">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="mt-4 flex flex-col items-stretch justify-between gap-3 rounded-lg border border-sky-100 bg-sky-50/60 p-3 md:flex-row md:items-center">
+              <div className="relative max-w-md flex-1">
+                <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <Input
                   placeholder="Filter by IP, Event Type, or MITRE ID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 bg-white border-sky-200 h-9"
+                  className="h-9 border-sky-200 bg-white pl-9"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-slate-500 flex items-center gap-1 mr-1">
+                <span className="mr-1 flex items-center gap-1 text-xs font-medium text-slate-500">
                   <Filter className="h-3.5 w-3.5" /> Priority:
                 </span>
                 {(["All", "High", "Medium", "Low"] as const).map((level) => (
@@ -1142,21 +1205,21 @@ export default function SentinelDashboard() {
                     onClick={() => setPriorityFilter(level)}
                     className={
                       priorityFilter === level
-                        ? "bg-sky-600 hover:bg-sky-700 text-white h-8 px-3 text-xs"
-                        : "border-sky-200 bg-white text-slate-700 hover:bg-sky-100 h-8 px-3 text-xs"
+                        ? "h-8 bg-sky-600 px-3 text-xs text-white hover:bg-sky-700"
+                        : "h-8 border-sky-200 bg-white px-3 text-xs text-slate-700 hover:bg-sky-100"
                     }
                   >
                     {level}
                   </Button>
                 ))}
 
-                <div className="flex items-center gap-2 ml-2 pl-2 border-l border-sky-200">
+                <div className="ml-2 flex items-center gap-2 border-l border-sky-200 pl-2">
                   <Switch
                     id="unack-only"
                     checked={onlyUnacknowledged}
                     onCheckedChange={setOnlyUnacknowledged}
                   />
-                  <Label htmlFor="unack-only" className="text-xs text-slate-600 cursor-pointer">
+                  <Label htmlFor="unack-only" className="cursor-pointer text-xs text-slate-600">
                     Unacknowledged only
                   </Label>
                 </div>
@@ -1180,7 +1243,7 @@ export default function SentinelDashboard() {
               <TableBody>
                 {filteredRecords.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="text-center py-8 text-sm text-slate-500">
+                    <TableCell colSpan={7} className="py-8 text-center text-sm text-slate-500">
                       No SQLite records match the current filter criteria.
                     </TableCell>
                   </TableRow>
@@ -1189,22 +1252,22 @@ export default function SentinelDashboard() {
                     <TableRow
                       key={row.primary_key}
                       onClick={() => setSelectedAlert(row)}
-                      className="border-sky-100 cursor-pointer hover:bg-sky-50/80"
+                      className="cursor-pointer border-sky-100 hover:bg-sky-50/80"
                     >
-                      <TableCell className="font-mono text-xs text-slate-600 whitespace-nowrap">
+                      <TableCell className="font-mono text-xs whitespace-nowrap text-slate-600">
                         {row.timestamp}
                       </TableCell>
-                      <TableCell className="font-mono text-xs text-slate-800 whitespace-nowrap">
+                      <TableCell className="font-mono text-xs whitespace-nowrap text-slate-800">
                         {row.sourceIp} &rarr; {row.destinationIp}
                       </TableCell>
-                      <TableCell className="font-medium text-sm text-slate-900">
+                      <TableCell className="text-sm font-medium text-slate-900">
                         {row.eventType}
                       </TableCell>
                       <TableCell>
                         {config.enableMitreEnrichment ? (
                           <Badge
                             variant="outline"
-                            className="border-sky-200 bg-sky-50 text-sky-700 font-mono text-xs"
+                            className="border-sky-200 bg-sky-50 font-mono text-xs text-sky-700"
                           >
                             {row.mitreId} · {row.mitreTactic}
                           </Badge>
@@ -1221,7 +1284,7 @@ export default function SentinelDashboard() {
                       <TableCell className="text-right">
                         {row.acknowledged ? (
                           <span className="inline-flex items-center text-xs font-medium text-emerald-600">
-                            <CheckCircle2 className="h-4 w-4 mr-1" /> Acknowledged
+                            <CheckCircle2 className="mr-1 h-4 w-4" /> Acknowledged
                           </span>
                         ) : (
                           <Button
@@ -1231,7 +1294,7 @@ export default function SentinelDashboard() {
                               e.stopPropagation();
                               acknowledgeAlert(row.primary_key);
                             }}
-                            className="h-7 px-2.5 text-xs border-sky-300 bg-white text-sky-700 hover:bg-sky-600 hover:text-white"
+                            className="h-7 border-sky-300 bg-white px-2.5 text-xs text-sky-700 hover:bg-sky-600 hover:text-white"
                           >
                             Acknowledge
                           </Button>
@@ -1248,7 +1311,7 @@ export default function SentinelDashboard() {
 
       {/* ================= SLIDE-OVER TRIAGE INSTRUCTIONS DRAWER ================= */}
       <Sheet open={!!instructionAlert} onOpenChange={() => setInstructionAlert(null)}>
-        <SheetContent className="bg-white border-sky-200 text-slate-900 sm:max-w-lg">
+        <SheetContent className="border-sky-200 bg-white text-slate-900 sm:max-w-lg">
           {instructionAlert && (
             <>
               <SheetHeader>
@@ -1257,7 +1320,8 @@ export default function SentinelDashboard() {
                   Triage Playbook: {instructionAlert.primary_key}
                 </SheetTitle>
                 <SheetDescription className="text-slate-500">
-                  Recommended response steps for {instructionAlert.eventType} ({instructionAlert.mitreId})
+                  Recommended response steps for {instructionAlert.eventType} (
+                  {instructionAlert.mitreId})
                 </SheetDescription>
               </SheetHeader>
 
@@ -1268,17 +1332,17 @@ export default function SentinelDashboard() {
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="border-sky-300 bg-sky-50 text-sky-700 font-mono"
+                    className="border-sky-300 bg-sky-50 font-mono text-sky-700"
                   >
                     {instructionAlert.mitreId} · {instructionAlert.mitreTactic}
                   </Badge>
                 </div>
 
-                <div className="rounded-lg bg-sky-50/70 border border-sky-200 p-4 space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="space-y-3 rounded-lg border border-sky-200 bg-sky-50/70 p-4">
+                  <h4 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
                     Actionable Analyst Steps
                   </h4>
-                  <ol className="list-decimal list-inside space-y-2.5 text-sm text-slate-800">
+                  <ol className="list-inside list-decimal space-y-2.5 text-sm text-slate-800">
                     {instructionAlert.remediationSteps.map((step, index) => (
                       <li key={index} className="leading-relaxed">
                         {step}
@@ -1289,7 +1353,7 @@ export default function SentinelDashboard() {
 
                 {!instructionAlert.acknowledged && (
                   <Button
-                    className="w-full bg-sky-600 hover:bg-sky-700 text-white"
+                    className="w-full bg-sky-600 text-white hover:bg-sky-700"
                     onClick={() => acknowledgeAlert(instructionAlert.primary_key)}
                   >
                     Complete &amp; Acknowledge Alert
@@ -1303,7 +1367,7 @@ export default function SentinelDashboard() {
 
       {/* ================= SLIDE-OVER EVIDENCE & MITRE DRAWER ================= */}
       <Sheet open={!!selectedAlert} onOpenChange={() => setSelectedAlert(null)}>
-        <SheetContent className="bg-white border-sky-200 text-slate-900 sm:max-w-lg">
+        <SheetContent className="border-sky-200 bg-white text-slate-900 sm:max-w-lg">
           {selectedAlert && (
             <>
               <SheetHeader>
@@ -1324,17 +1388,17 @@ export default function SentinelDashboard() {
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="border-sky-300 bg-sky-50 text-sky-700 font-mono"
+                    className="border-sky-300 bg-sky-50 font-mono text-sky-700"
                   >
                     {selectedAlert.mitreId} ({selectedAlert.mitreTactic})
                   </Badge>
-                  <Badge variant="outline" className="border-slate-200 text-slate-700 font-mono">
+                  <Badge variant="outline" className="border-slate-200 font-mono text-slate-700">
                     IF Score: {selectedAlert.isolationForestScore.toFixed(2)}
                   </Badge>
                 </div>
 
-                <div className="rounded-lg bg-sky-50/70 border border-sky-200 p-4">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-4">
+                  <h4 className="mb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">
                     Supporting Packet &amp; Log Evidence
                   </h4>
                   <p className="font-mono text-xs leading-relaxed text-slate-800">
@@ -1344,7 +1408,7 @@ export default function SentinelDashboard() {
 
                 {!selectedAlert.acknowledged && (
                   <Button
-                    className="w-full bg-sky-600 hover:bg-sky-700 text-white"
+                    className="w-full bg-sky-600 text-white hover:bg-sky-700"
                     onClick={() => acknowledgeAlert(selectedAlert.primary_key)}
                   >
                     Acknowledge Alert

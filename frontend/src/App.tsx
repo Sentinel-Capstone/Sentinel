@@ -1,7 +1,5 @@
-import SentinelDashboard from "./web_dash_new";
+import SentinelDashboard from "./SentinelDashboard";
 
-export function App() {
+export default function App() {
   return <SentinelDashboard />;
 }
-
-export default App;

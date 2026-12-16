@@ -1,32 +1,51 @@
-# React + TypeScript + Vite
+# Sentinel Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript front end for Sentinel. It renders the alert feed, alert
+detail with evidence and remediation steps, passive telemetry, and the MITRE
+ATT&CK matrix.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 and TypeScript, bundled with Vite
+- Tailwind CSS v4 with shadcn/ui components
+- lucide-react icons
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the exact dependency versions from the lockfile |
+| `npm run dev` | Development server on http://localhost:5173 |
+| `npm run build` | Type-check with `tsc` and bundle to `dist/` |
+| `npm run lint` | Lint with oxlint |
+| `npm run format` | Format `src/` with prettier |
 
-## Expanding the Oxlint configuration
+## Layout
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+src/
+├── App.tsx                 entry component
+├── SentinelDashboard.tsx   dashboard screens and state
+├── components/ui/          shadcn/ui primitives
+├── lib/utils.ts            class name helper
+└── index.css               Tailwind entry and theme tokens
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Data
+
+The dashboard currently renders mock records so the interface can be built
+ahead of the backend. The record shape it expects is the alert and event format
+in [../docs/data-format.md](../docs/data-format.md); sample fixtures are in
+[../sample_data/](../sample_data/).
+
+Planned API endpoints, marked with `TODO` comments in the source:
+
+| Call | Purpose |
+| --- | --- |
+| `POST /api/alerts/{id}/ack` | Acknowledge an alert |
+| `GET /api/logs/recent` | Live telemetry stream |
+| `POST /api/settings` | Persist detector settings |
+| `POST /api/model/retrain` | Retrain the Isolation Forest |
+
+The backend is Flask (`requirements.txt`); the comments in the source still say
+FastAPI and should be corrected when the API is wired up.

@@ -1,0 +1,16 @@
+[project]
+name = "sentinel"
+version = "0.1.0"
+description = "Passive network threat detection: rule-based detectors plus an Isolation Forest model"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

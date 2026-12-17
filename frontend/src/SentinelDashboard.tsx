@@ -417,7 +417,7 @@ export default function SentinelDashboard() {
 
     const interval = setInterval(
       () => {
-        // Ready to wire to FastAPI: fetch("/api/logs/recent")
+        // Ready to wire to Flask: fetch("/api/logs/recent")
         const now = new Date().toTimeString().slice(0, 8);
         const samples: Omit<LiveLogEntry, "id" | "timestamp">[] = [
           {
@@ -479,7 +479,7 @@ export default function SentinelDashboard() {
   }, [alerts, priorityFilter, onlyUnacknowledged, searchQuery]);
 
   const acknowledgeAlert = (pk: string) => {
-    // Wire to FastAPI: fetch(`/api/alerts/${pk}/ack`, { method: "POST" })
+    // wire to Flask: fetch(`/api/alerts/${pk}/ack`, { method: "POST" })
     setAlerts((prev) => prev.map((a) => (a.primary_key === pk ? { ...a, acknowledged: true } : a)));
     if (selectedAlert?.primary_key === pk) {
       setSelectedAlert({ ...selectedAlert, acknowledged: true });
@@ -535,7 +535,7 @@ export default function SentinelDashboard() {
   };
 
   const handleSaveSettings = () => {
-    // Wire to FastAPI: fetch("/api/settings", { method: "POST", body: JSON.stringify(config) })
+    // wire to Flask: fetch("/api/settings", { method: "POST", body: JSON.stringify(config) })
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };
@@ -544,7 +544,7 @@ export default function SentinelDashboard() {
     setRetraining(true);
     setRetrainSuccess(false);
     try {
-      // Wire to FastAPI: await fetch("/api/model/retrain", { method: "POST" });
+      // wire to Flask: await fetch("/api/model/retrain", { method: "POST" });
       await new Promise((resolve) => setTimeout(resolve, 1000));
       setRetrainSuccess(true);
       setTimeout(() => setRetrainSuccess(false), 3000);
